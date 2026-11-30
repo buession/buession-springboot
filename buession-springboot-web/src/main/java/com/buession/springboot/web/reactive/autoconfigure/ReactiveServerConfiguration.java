@@ -28,10 +28,10 @@ package com.buession.springboot.web.reactive.autoconfigure;
 
 import com.buession.springboot.web.autoconfigure.AbstractServerConfiguration;
 import com.buession.springboot.web.autoconfigure.ServerProperties;
-import com.buession.springboot.web.reactive.filter.ServerInfoFilter;
 import com.buession.web.reactive.filter.PoweredByFilter;
 import com.buession.web.reactive.filter.PrintUrlFilter;
 import com.buession.web.reactive.filter.ResponseHeadersFilter;
+import com.buession.web.reactive.filter.ServerInfoFilter;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
@@ -69,9 +69,14 @@ public class ReactiveServerConfiguration extends AbstractServerConfiguration {
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = ServerProperties.PREFIX, name = "server-info.enabled", matchIfMissing = true)
 	public ServerInfoFilter serverInfoFilter() {
-		return new ServerInfoFilter(properties.getServerInfoName(), properties.getServerInfoPrefix(),
-				properties.getServerInfoSuffix(), properties.getStripServerInfoPrefix(),
-				properties.getStripServerInfoSuffix());
+		final ServerInfoFilter serverInfoFilter = new ServerInfoFilter(properties.getServerInfoName());
+
+		serverInfoFilter.setPrefix(properties.getServerInfoPrefix());
+		serverInfoFilter.setSuffix(properties.getServerInfoSuffix());
+		serverInfoFilter.setStripPrefix(properties.getStripServerInfoPrefix());
+		serverInfoFilter.setStripSuffix(properties.getStripServerInfoSuffix());
+
+		return serverInfoFilter;
 	}
 
 	@Bean
