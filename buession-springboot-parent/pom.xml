@@ -69,8 +69,8 @@
 	</modules>
 
 	<properties>
-		<buession.version>5.0.1</buession.version>
-		<buession.security.version>5.0.1</buession.security.version>
+		<buession.version>5.0.2</buession.version>
+		<buession.security.version>5.0.2</buession.security.version>
 	</properties>
 
 	<dependencyManagement>
@@ -92,6 +92,12 @@
 				<artifactId>spring-boot-test</artifactId>
 				<version>${springframework.boot.version}</version>
 				<scope>test</scope>
+				<exclusions>
+					<exclusion>
+						<groupId>org.springframework.boot</groupId>
+						<artifactId>spring-boot-starter-logging</artifactId>
+					</exclusion>
+				</exclusions>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>

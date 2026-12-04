@@ -61,14 +61,12 @@
 			<groupId>com.buession.springboot</groupId>
 			<artifactId>buession-springboot-httpclient</artifactId>
 			<version>${project.version}</version>
-			<scope>compile</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>com.buession.security</groupId>
 			<artifactId>buession-security-captcha</artifactId>
 			<version>${buession.security.version}</version>
-			<scope>compile</scope>
 		</dependency>
 
 		<dependency>

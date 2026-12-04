@@ -37,6 +37,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
+import java.util.Optional;
+
 /**
  * Redis 数据源 {@link DataSource} 自动配置类
  *
@@ -77,8 +79,8 @@ public class JedisDataSourceConfiguration extends AbstractDataSourceConfiguratio
 		final RedisProperties.Jedis jedis = properties.getJedis();
 
 		if(jedis != null){
-			if(jedis.getCluster() != null && jedis.getCluster().getMaxTotalRetries() != null){
-				dataSource.setMaxTotalRetries(jedis.getCluster().getMaxTotalRetries());
+			if(jedis.getCluster() != null){
+				Optional.ofNullable(jedis.getCluster().getMaxTotalRetries()).ifPresent(dataSource::setMaxTotalRetries);
 			}
 		}
 
