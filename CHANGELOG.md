@@ -2,6 +2,21 @@
 ===========================
 
 
+## [5.0.2](https://github.com/buession/buessionframework/releases/tag/v5.0.2) (2026-11-xx)
+
+### 🔨依赖升级
+
+- [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.2)
+
+
+### ⏪ 优化
+
+- 其它优化
+
+
+---
+
+
 ## [5.0.1](https://github.com/buession/buessionframework/releases/tag/v5.0.1) (2026-11-30)
 
 ### 🔨依赖升级
