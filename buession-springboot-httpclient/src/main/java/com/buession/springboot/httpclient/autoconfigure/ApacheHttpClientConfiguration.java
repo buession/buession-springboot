@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.springboot.httpclient.autoconfigure;
@@ -98,7 +98,7 @@ public class ApacheHttpClientConfiguration extends AbstractHttpClientConfigurati
 
 	@AutoConfiguration
 	@EnableConfigurationProperties(HttpClientProperties.class)
-	@ConditionalOnMissingBean(name = HTTP_CLIENT_BEAN_NAME, value = com.buession.httpclient.HttpAsyncClient.class)
+	@ConditionalOnMissingBean(name = ASYNC_HTTP_CLIENT_BEAN_NAME, value = com.buession.httpclient.HttpAsyncClient.class)
 	@ConditionalOnBooleanProperty(prefix = HttpClientProperties.PREFIX, name = "apache-client.async.enabled", matchIfMissing = true)
 	static class AsyncApacheHttpClient extends ApacheHttpClientConfiguration {
 
