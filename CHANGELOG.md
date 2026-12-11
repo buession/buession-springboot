@@ -7,6 +7,7 @@
 ### 🔨依赖升级
 
 - [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.2)
+- [sitemesh]( https://github.com/sitemesh/sitemesh2) 版本升级至 2.7.0-M1
 
 
 ### 🐞 Bug 修复
