@@ -29,6 +29,7 @@
 ### ⏪ 优化
 
 - DataSourceType.DHCP2 to DataSourceType.DBCP2
+- CaptchaProperties 相应供应商配置初始化
 - 其它优化
 
 

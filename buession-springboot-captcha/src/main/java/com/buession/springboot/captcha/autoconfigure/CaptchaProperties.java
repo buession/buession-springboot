@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2022 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.springboot.captcha.autoconfigure;
@@ -29,7 +29,6 @@ import com.buession.security.captcha.geetest.api.v3.GeetestV3Parameter;
 import com.buession.security.captcha.geetest.api.v4.GeetestV4Parameter;
 import com.buession.security.captcha.tencent.TencentParameter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.DeprecatedConfigurationProperty;
 import org.springframework.boot.context.properties.NestedConfigurationProperty;
 
 /**
@@ -44,12 +43,6 @@ public class CaptchaProperties {
 	public final static String PREFIX = "spring.captcha";
 
 	/**
-	 * 是否启用验证码
-	 */
-	@Deprecated
-	private boolean enabled;
-
-	/**
 	 * 前端 JavaScript 库地址
 	 */
 	private String[] javascript;
@@ -57,47 +50,24 @@ public class CaptchaProperties {
 	/**
 	 * 阿里云行为验证码配置
 	 */
-	private Aliyun aliyun;
+	private Aliyun aliyun = new Aliyun();
 
 	/**
 	 * 极验行为验证码配置
 	 */
-	private Geetest geetest;
+	private Geetest geetest = new Geetest();
 
 	/**
 	 * 腾讯行为验证码配置
 	 */
-	private Tencent tencent;
-
-	/**
-	 * 返回是否启用验证码
-	 *
-	 * @return 是否启用验证码
-	 */
-	@Deprecated
-	@DeprecatedConfigurationProperty
-	public boolean isEnabled(){
-		return enabled;
-	}
-
-	/**
-	 * 设置是否启用验证码
-	 *
-	 * @param enabled
-	 * 		是否启用验证码
-	 */
-	@Deprecated
-	@DeprecatedConfigurationProperty
-	public void setEnabled(boolean enabled){
-		this.enabled = enabled;
-	}
+	private Tencent tencent = new Tencent();
 
 	/**
 	 * 返回前端 JavaScript 库地址
 	 *
 	 * @return 前端 JavaScript 库地址
 	 */
-	public String[] getJavascript(){
+	public String[] getJavascript() {
 		return javascript;
 	}
 
@@ -107,7 +77,7 @@ public class CaptchaProperties {
 	 * @param javascript
 	 * 		前端 JavaScript 库地址
 	 */
-	public void setJavascript(String[] javascript){
+	public void setJavascript(String[] javascript) {
 		this.javascript = javascript;
 	}
 
@@ -116,7 +86,7 @@ public class CaptchaProperties {
 	 *
 	 * @return 阿里云行为验证码配置
 	 */
-	public Aliyun getAliyun(){
+	public Aliyun getAliyun() {
 		return aliyun;
 	}
 
@@ -126,7 +96,7 @@ public class CaptchaProperties {
 	 * @param aliyun
 	 * 		阿里云行为验证码配置
 	 */
-	public void setAliyun(Aliyun aliyun){
+	public void setAliyun(Aliyun aliyun) {
 		this.aliyun = aliyun;
 	}
 
@@ -135,7 +105,7 @@ public class CaptchaProperties {
 	 *
 	 * @return 极验行为验证码配置
 	 */
-	public Geetest getGeetest(){
+	public Geetest getGeetest() {
 		return geetest;
 	}
 
@@ -145,7 +115,7 @@ public class CaptchaProperties {
 	 * @param geetest
 	 * 		极验行为验证码配置
 	 */
-	public void setGeetest(Geetest geetest){
+	public void setGeetest(Geetest geetest) {
 		this.geetest = geetest;
 	}
 
@@ -154,7 +124,7 @@ public class CaptchaProperties {
 	 *
 	 * @return 腾讯行为验证码配置
 	 */
-	public Tencent getTencent(){
+	public Tencent getTencent() {
 		return tencent;
 	}
 
@@ -164,7 +134,7 @@ public class CaptchaProperties {
 	 * @param tencent
 	 * 		腾讯行为验证码配置
 	 */
-	public void setTencent(Tencent tencent){
+	public void setTencent(Tencent tencent) {
 		this.tencent = tencent;
 	}
 
@@ -207,7 +177,7 @@ public class CaptchaProperties {
 		 *
 		 * @return AccessKey ID
 		 */
-		public String getAccessKeyId(){
+		public String getAccessKeyId() {
 			return accessKeyId;
 		}
 
@@ -217,7 +187,7 @@ public class CaptchaProperties {
 		 * @param accessKeyId
 		 * 		AccessKey ID
 		 */
-		public void setAccessKeyId(String accessKeyId){
+		public void setAccessKeyId(String accessKeyId) {
 			this.accessKeyId = accessKeyId;
 		}
 
@@ -226,7 +196,7 @@ public class CaptchaProperties {
 		 *
 		 * @return AccessKey Secret
 		 */
-		public String getAccessKeySecret(){
+		public String getAccessKeySecret() {
 			return accessKeySecret;
 		}
 
@@ -236,7 +206,7 @@ public class CaptchaProperties {
 		 * @param accessKeySecret
 		 * 		AccessKey Secret
 		 */
-		public void setAccessKeySecret(String accessKeySecret){
+		public void setAccessKeySecret(String accessKeySecret) {
 			this.accessKeySecret = accessKeySecret;
 		}
 
@@ -245,7 +215,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 服务使用的 App Key
 		 */
-		public String getAppKey(){
+		public String getAppKey() {
 			return appKey;
 		}
 
@@ -255,7 +225,7 @@ public class CaptchaProperties {
 		 * @param appKey
 		 * 		服务使用的 App Key
 		 */
-		public void setAppKey(String appKey){
+		public void setAppKey(String appKey) {
 			this.appKey = appKey;
 		}
 
@@ -264,7 +234,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 区域 ID
 		 */
-		public String getRegionId(){
+		public String getRegionId() {
 			return regionId;
 		}
 
@@ -274,7 +244,7 @@ public class CaptchaProperties {
 		 * @param regionId
 		 * 		区域 ID
 		 */
-		public void setRegionId(String regionId){
+		public void setRegionId(String regionId) {
 			this.regionId = regionId;
 		}
 
@@ -283,7 +253,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 提交参数配置
 		 */
-		public AliyunParameter getParameter(){
+		public AliyunParameter getParameter() {
 			return parameter;
 		}
 
@@ -293,7 +263,7 @@ public class CaptchaProperties {
 		 * @param parameter
 		 * 		提交参数配置
 		 */
-		public void setParameter(AliyunParameter parameter){
+		public void setParameter(AliyunParameter parameter) {
 			this.parameter = parameter;
 		}
 
@@ -339,7 +309,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 应用 ID
 		 */
-		public String getAppId(){
+		public String getAppId() {
 			return appId;
 		}
 
@@ -349,7 +319,7 @@ public class CaptchaProperties {
 		 * @param appId
 		 * 		应用 ID
 		 */
-		public void setAppId(String appId){
+		public void setAppId(String appId) {
 			this.appId = appId;
 		}
 
@@ -358,7 +328,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 密钥
 		 */
-		public String getSecretKey(){
+		public String getSecretKey() {
 			return secretKey;
 		}
 
@@ -368,7 +338,7 @@ public class CaptchaProperties {
 		 * @param secretKey
 		 * 		密钥
 		 */
-		public void setSecretKey(String secretKey){
+		public void setSecretKey(String secretKey) {
 			this.secretKey = secretKey;
 		}
 
@@ -377,7 +347,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 版本
 		 */
-		public String getVersion(){
+		public String getVersion() {
 			return version;
 		}
 
@@ -387,7 +357,7 @@ public class CaptchaProperties {
 		 * @param version
 		 * 		版本
 		 */
-		public void setVersion(String version){
+		public void setVersion(String version) {
 			this.version = version;
 		}
 
@@ -396,7 +366,7 @@ public class CaptchaProperties {
 		 *
 		 * @return V3 版本配置
 		 */
-		public V3 getV3(){
+		public V3 getV3() {
 			return v3;
 		}
 
@@ -406,7 +376,7 @@ public class CaptchaProperties {
 		 * @param v3
 		 * 		V3 版本配置
 		 */
-		public void setV3(V3 v3){
+		public void setV3(V3 v3) {
 			this.v3 = v3;
 		}
 
@@ -415,7 +385,7 @@ public class CaptchaProperties {
 		 *
 		 * @return V4 版本配置
 		 */
-		public V4 getV4(){
+		public V4 getV4() {
 			return v4;
 		}
 
@@ -425,7 +395,7 @@ public class CaptchaProperties {
 		 * @param v4
 		 * 		V4 版本配置
 		 */
-		public void setV4(V4 v4){
+		public void setV4(V4 v4) {
 			this.v4 = v4;
 		}
 
@@ -441,7 +411,7 @@ public class CaptchaProperties {
 			 *
 			 * @return 提交参数配置
 			 */
-			public GeetestV3Parameter getParameter(){
+			public GeetestV3Parameter getParameter() {
 				return parameter;
 			}
 
@@ -451,7 +421,7 @@ public class CaptchaProperties {
 			 * @param parameter
 			 * 		提交参数配置
 			 */
-			public void setParameter(GeetestV3Parameter parameter){
+			public void setParameter(GeetestV3Parameter parameter) {
 				this.parameter = parameter;
 			}
 
@@ -469,7 +439,7 @@ public class CaptchaProperties {
 			 *
 			 * @return 提交参数配置
 			 */
-			public GeetestV4Parameter getParameter(){
+			public GeetestV4Parameter getParameter() {
 				return parameter;
 			}
 
@@ -479,7 +449,7 @@ public class CaptchaProperties {
 			 * @param parameter
 			 * 		提交参数配置
 			 */
-			public void setParameter(GeetestV4Parameter parameter){
+			public void setParameter(GeetestV4Parameter parameter) {
 				this.parameter = parameter;
 			}
 
@@ -515,7 +485,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 应用 ID
 		 */
-		public String getAppId(){
+		public String getAppId() {
 			return appId;
 		}
 
@@ -525,7 +495,7 @@ public class CaptchaProperties {
 		 * @param appId
 		 * 		应用 ID
 		 */
-		public void setAppId(String appId){
+		public void setAppId(String appId) {
 			this.appId = appId;
 		}
 
@@ -534,7 +504,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 密钥
 		 */
-		public String getSecretKey(){
+		public String getSecretKey() {
 			return secretKey;
 		}
 
@@ -544,7 +514,7 @@ public class CaptchaProperties {
 		 * @param secretKey
 		 * 		密钥
 		 */
-		public void setSecretKey(String secretKey){
+		public void setSecretKey(String secretKey) {
 			this.secretKey = secretKey;
 		}
 
@@ -553,7 +523,7 @@ public class CaptchaProperties {
 		 *
 		 * @return 提交参数配置
 		 */
-		public TencentParameter getParameter(){
+		public TencentParameter getParameter() {
 			return parameter;
 		}
 
@@ -563,7 +533,7 @@ public class CaptchaProperties {
 		 * @param parameter
 		 * 		提交参数配置
 		 */
-		public void setParameter(TencentParameter parameter){
+		public void setParameter(TencentParameter parameter) {
 			this.parameter = parameter;
 		}
 
