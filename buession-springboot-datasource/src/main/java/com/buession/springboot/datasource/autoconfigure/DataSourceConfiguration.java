@@ -74,9 +74,9 @@ public class DataSourceConfiguration {
 	 */
 	@AutoConfiguration
 	@EnableConfigurationProperties(DataSourceProperties.class)
-	@ConditionalOnClass(name = DataSourceType.DHCP2)
+	@ConditionalOnClass(name = DataSourceType.DBCP2)
 	@ConditionalOnMissingBean(DataSource.class)
-	@ConditionalOnProperty(prefix = DataSourceProperties.PREFIX, name = "type", havingValue = DataSourceType.DHCP2)
+	@ConditionalOnProperty(prefix = DataSourceProperties.PREFIX, name = "type", havingValue = DataSourceType.DBCP2)
 	static class Dbcp2 extends DataSourceConfiguration {
 
 		public Dbcp2(DataSourceProperties properties) {

@@ -16,6 +16,7 @@
 
 ### ⏪ 优化
 
+- DataSourceType.DHCP2 to DataSourceType.DBCP2
 - 其它优化
 
 
