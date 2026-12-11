@@ -25,6 +25,7 @@
 - 修复 redis 哨兵模式密码设置成了用户名的 BUG
 - 修复 pac4j SAML 条件使用了 Kerberos 的 prefix 的 BUG
 - 修复 HTTP 客户端异步配置的条件判断用错 Bean 名
+- 修复 Druid 连接池监控指标 getMax() 取值错误
 
 
 ### ⏪ 优化

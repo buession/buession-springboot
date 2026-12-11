@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2021 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package org.springframework.boot.jdbc.metadata;
@@ -52,7 +52,7 @@ public class DruidDataSourcePoolMetadata extends AbstractDataSourcePoolMetadata<
 
 	@Override
 	public Integer getMax() {
-		return getDataSource().getMaxIdle();
+		return getDataSource().getMaxActive();
 	}
 
 	@Override
