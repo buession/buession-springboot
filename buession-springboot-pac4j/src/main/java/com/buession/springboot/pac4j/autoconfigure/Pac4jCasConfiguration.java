@@ -49,6 +49,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -85,7 +86,7 @@ public class Pac4jCasConfiguration extends AbstractPac4jClientConfiguration<Cas>
 	@Bean
 	@ConditionalOnMissingBean
 	public CasConfiguration casConfiguration(ObjectProvider<CasProxyReceptor> casProxyReceptor,
-	                                         ObjectProvider<CasConfigurationCustomizer> casConfigurationCustomizer) {
+											 ObjectProvider<CasConfigurationCustomizer> casConfigurationCustomizer) {
 		final CasConfiguration casConfiguration = new CasConfiguration();
 		final PropertyMapper propertyMapper = PropertyMapper.get().alwaysApplyingWhenNonNull();
 
@@ -125,11 +126,23 @@ public class Pac4jCasConfiguration extends AbstractPac4jClientConfiguration<Cas>
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "general.enabled")
 	public CasClient casClient(CasConfiguration casConfiguration, CasProfileDefinition casProfileDefinition,
-	                           ObjectProvider<Customizer<CasClient>> customizers) {
+							   ObjectProvider<Consumer<CasClient>> consumers) {
 		final CasClient casClient = new CasClient(casConfiguration);
 
 		doClientInit(casClient, casProfileDefinition);
-		return indirectClientInitialized(casClient, config, config.getGeneral(), customizers);
+		return indirectClientInitialized(casClient, config, config.getGeneral(), consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "casClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "general.enabled")
+	public CasClient casClientOld(CasConfiguration casConfiguration, CasProfileDefinition casProfileDefinition,
+								  ObjectProvider<Customizer<CasClient>> customizers) {
+		final CasClient casClient = new CasClient(casConfiguration);
+
+		doClientInit(casClient, casProfileDefinition);
+		return indirectClientInitializedOld(casClient, config, config.getGeneral(), customizers);
 	}
 
 	/* Direct Client 开始 */
@@ -138,25 +151,53 @@ public class Pac4jCasConfiguration extends AbstractPac4jClientConfiguration<Cas>
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "direct.enabled")
 	public DirectCasClient directCasClient(CasConfiguration casConfiguration, CasProfileDefinition casProfileDefinition,
-	                                       ObjectProvider<Customizer<DirectCasClient>> customizers) {
+										   ObjectProvider<Consumer<DirectCasClient>> consumers) {
 		final DirectCasClient directCasClient = new DirectCasClient(casConfiguration);
 
 		doClientInit(directCasClient, casProfileDefinition);
-		return directClientInitialized(directCasClient, config, config.getDirect(), customizers);
+		return directClientInitialized(directCasClient, config, config.getDirect(), consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "directCasClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "direct.enabled")
+	public DirectCasClient directCasClientOld(CasConfiguration casConfiguration,
+											  CasProfileDefinition casProfileDefinition,
+											  ObjectProvider<Customizer<DirectCasClient>> customizers) {
+		final DirectCasClient directCasClient = new DirectCasClient(casConfiguration);
+
+		doClientInit(directCasClient, casProfileDefinition);
+		return directClientInitializedOld(directCasClient, config, config.getDirect(), customizers);
 	}
 
 	@Bean(name = "directCasProxyClient")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "direct-proxy.enabled")
 	public DirectCasProxyClient directCasProxyClient(CasConfiguration casConfiguration,
-	                                                 CasProfileDefinition casProfileDefinition,
-	                                                 ObjectProvider<Customizer<DirectCasProxyClient>> customizers) {
+													 CasProfileDefinition casProfileDefinition,
+													 ObjectProvider<Consumer<DirectCasProxyClient>> consumers) {
 		final Cas.DirectProxy directProxy = config.getDirectProxy();
 		final DirectCasProxyClient directCasProxyClient = new DirectCasProxyClient(casConfiguration,
 				directProxy.getServiceUrl());
 
 		doClientInit(directCasProxyClient, casProfileDefinition);
-		return directClientInitialized(directCasProxyClient, config, directProxy, customizers);
+		return directClientInitialized(directCasProxyClient, config, directProxy, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "directCasProxyClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "direct-proxy.enabled")
+	public DirectCasProxyClient directCasProxyClientOld(CasConfiguration casConfiguration,
+														CasProfileDefinition casProfileDefinition,
+														ObjectProvider<Customizer<DirectCasProxyClient>> customizers) {
+		final Cas.DirectProxy directProxy = config.getDirectProxy();
+		final DirectCasProxyClient directCasProxyClient = new DirectCasProxyClient(casConfiguration,
+				directProxy.getServiceUrl());
+
+		doClientInit(directCasProxyClient, casProfileDefinition);
+		return directClientInitializedOld(directCasProxyClient, config, directProxy, customizers);
 	}
 
 	/* Direct Client 结束 */
@@ -167,34 +208,64 @@ public class Pac4jCasConfiguration extends AbstractPac4jClientConfiguration<Cas>
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "rest-basic-auth.enabled")
 	public CasRestBasicAuthClient casRestBasicAuthClient(CasConfiguration casConfiguration,
-	                                                     CasProfileDefinition casProfileDefinition,
-	                                                     ObjectProvider<Customizer<CasRestBasicAuthClient>> customizers) {
+														 CasProfileDefinition casProfileDefinition,
+														 ObjectProvider<Consumer<CasRestBasicAuthClient>> consumers) {
 		final Cas.RestBasicAuth restBasicAuth = config.getRestBasicAuth();
 		final CasRestBasicAuthClient casRestBasicAuthClient = new CasRestBasicAuthClient(casConfiguration,
 				restBasicAuth.getHeaderName(), restBasicAuth.getPrefixHeader());
 
 		doClientInit(casRestBasicAuthClient, casProfileDefinition);
-		return directClientInitialized(casRestBasicAuthClient, config, restBasicAuth, customizers);
+		return directClientInitialized(casRestBasicAuthClient, config, restBasicAuth, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "casRestBasicAuthClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "rest-basic-auth.enabled")
+	public CasRestBasicAuthClient casRestBasicAuthClientOld(CasConfiguration casConfiguration,
+															CasProfileDefinition casProfileDefinition,
+															ObjectProvider<Customizer<CasRestBasicAuthClient>> customizers) {
+		final Cas.RestBasicAuth restBasicAuth = config.getRestBasicAuth();
+		final CasRestBasicAuthClient casRestBasicAuthClient = new CasRestBasicAuthClient(casConfiguration,
+				restBasicAuth.getHeaderName(), restBasicAuth.getPrefixHeader());
+
+		doClientInit(casRestBasicAuthClient, casProfileDefinition);
+		return directClientInitializedOld(casRestBasicAuthClient, config, restBasicAuth, customizers);
 	}
 
 	@Bean(name = "casRestFormClient")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "rest-form.enabled")
 	public CasRestFormClient casRestFormClient(CasConfiguration casConfiguration,
-	                                           CasProfileDefinition casProfileDefinition,
-	                                           ObjectProvider<Customizer<CasRestFormClient>> customizers) {
+											   CasProfileDefinition casProfileDefinition,
+											   ObjectProvider<Consumer<CasRestFormClient>> consumers) {
 		final Cas.RestForm restForm = config.getRestForm();
 		final CasRestFormClient casRestFormClient = new CasRestFormClient(casConfiguration,
 				restForm.getUsernameParameter(), restForm.getPasswordParameter());
 
 		doClientInit(casRestFormClient, casProfileDefinition);
-		return directClientInitialized(casRestFormClient, config, restForm, customizers);
+		return directClientInitialized(casRestFormClient, config, restForm, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "casRestFormClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Cas.PREFIX, name = "rest-form.enabled")
+	public CasRestFormClient casRestFormClientOld(CasConfiguration casConfiguration,
+												  CasProfileDefinition casProfileDefinition,
+												  ObjectProvider<Customizer<CasRestFormClient>> customizers) {
+		final Cas.RestForm restForm = config.getRestForm();
+		final CasRestFormClient casRestFormClient = new CasRestFormClient(casConfiguration,
+				restForm.getUsernameParameter(), restForm.getPasswordParameter());
+
+		doClientInit(casRestFormClient, casProfileDefinition);
+		return directClientInitializedOld(casRestFormClient, config, restForm, customizers);
 	}
 
 	/* Rest Client 结束 */
 
 	protected <C extends BaseClient> void doClientInit(final C client,
-	                                                   final CasProfileDefinition casProfileDefinition) {
+													   final CasProfileDefinition casProfileDefinition) {
 		((CasAuthenticator) client.getAuthenticator()).setProfileDefinition(casProfileDefinition);
 
 		if(Validate.isNotEmpty(config.getAuthorizationGenerator())){

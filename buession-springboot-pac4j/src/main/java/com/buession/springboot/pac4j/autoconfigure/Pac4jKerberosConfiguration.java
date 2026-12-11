@@ -38,6 +38,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
+import java.util.function.Consumer;
+
 /**
  * Pac4j Kerberos 自动配置类
  *
@@ -60,9 +62,20 @@ public class Pac4jKerberosConfiguration extends AbstractPac4jClientConfiguration
 	@ConditionalOnBooleanProperty(prefix = Kerberos.PREFIX, name = "direct.enabled")
 	public DirectKerberosClient directKerberosClient(
 			@Qualifier("directKerberosClientAuthenticator") ObjectProvider<Authenticator> authenticator,
+			ObjectProvider<Consumer<DirectKerberosClient>> consumers) {
+		final DirectKerberosClient directKerberosClient = new DirectKerberosClient(authenticator.getIfAvailable());
+		return directClientInitialized(directKerberosClient, config, config.getDirect(), consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "directKerberosClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Kerberos.PREFIX, name = "direct.enabled")
+	public DirectKerberosClient directKerberosClientOld(
+			@Qualifier("directKerberosClientAuthenticator") ObjectProvider<Authenticator> authenticator,
 			ObjectProvider<Customizer<DirectKerberosClient>> customizers) {
 		final DirectKerberosClient directKerberosClient = new DirectKerberosClient(authenticator.getIfAvailable());
-		return directClientInitialized(directKerberosClient, config, config.getDirect(), customizers);
+		return directClientInitializedOld(directKerberosClient, config, config.getDirect(), customizers);
 	}
 
 	/* Direct Client 结束 */
@@ -74,11 +87,23 @@ public class Pac4jKerberosConfiguration extends AbstractPac4jClientConfiguration
 	@ConditionalOnBooleanProperty(prefix = Kerberos.PREFIX, name = "indirect.enabled")
 	public IndirectKerberosClient indirectKerberosClient(
 			@Qualifier("indirectKerberosClientAuthenticator") ObjectProvider<Authenticator> authenticator,
+			ObjectProvider<Consumer<IndirectKerberosClient>> consumers) {
+		final IndirectKerberosClient indirectKerberosClient =
+				new IndirectKerberosClient(authenticator.getIfAvailable());
+		return indirectClientInitialized(indirectKerberosClient, config, config.getIndirect(), consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "indirectKerberosClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Kerberos.PREFIX, name = "indirect.enabled")
+	public IndirectKerberosClient indirectKerberosClientOld(
+			@Qualifier("indirectKerberosClientAuthenticator") ObjectProvider<Authenticator> authenticator,
 			ObjectProvider<Customizer<IndirectKerberosClient>> customizers) {
 		final IndirectKerberosClient indirectKerberosClient =
 				new IndirectKerberosClient(authenticator.getIfAvailable());
 
-		return indirectClientInitialized(indirectKerberosClient, config, config.getIndirect(), customizers);
+		return indirectClientInitializedOld(indirectKerberosClient, config, config.getIndirect(), customizers);
 	}
 
 	/* Indirect Client 结束 */

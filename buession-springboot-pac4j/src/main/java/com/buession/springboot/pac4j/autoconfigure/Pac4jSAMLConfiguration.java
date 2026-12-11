@@ -25,7 +25,6 @@
 package com.buession.springboot.pac4j.autoconfigure;
 
 import com.buession.core.Customizer;
-import com.buession.springboot.pac4j.config.Kerberos;
 import com.buession.springboot.pac4j.config.Saml;
 import org.pac4j.saml.client.SAML2Client;
 import org.pac4j.saml.config.SAML2Configuration;
@@ -39,6 +38,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 import java.time.Duration;
+import java.util.function.Consumer;
 
 /**
  * Pac4j SAML 自动配置类
@@ -58,7 +58,23 @@ public class Pac4jSAMLConfiguration extends AbstractPac4jClientConfiguration<Sam
 	@Bean(name = "saml2Client")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Saml.PREFIX, name = "enabled")
-	public SAML2Client saml2Client(ObjectProvider<Customizer<SAML2Client>> customizers) {
+	public SAML2Client saml2Client(ObjectProvider<Consumer<SAML2Client>> consumers) {
+		final SAML2Client saml2Client = init();
+		consumers.orderedStream().forEach((consumer)->consumer.accept(saml2Client));
+		return saml2Client;
+	}
+
+	@Deprecated
+	@Bean(name = "saml2Client")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Saml.PREFIX, name = "enabled")
+	public SAML2Client saml2ClientOld(ObjectProvider<Customizer<SAML2Client>> customizers) {
+		final SAML2Client saml2Client = init();
+		customizers.orderedStream().forEach((customizer)->customizer.customize(saml2Client));
+		return saml2Client;
+	}
+
+	private SAML2Client init() {
 		final SAML2Configuration saml2Configuration = new SAML2Configuration();
 
 		nonNullpropertyMapper.from(config::getProviderName).to(saml2Configuration::setProviderName);
@@ -178,7 +194,6 @@ public class Pac4jSAMLConfiguration extends AbstractPac4jClientConfiguration<Sam
 				.to(saml2Client::setCheckAuthenticationAttempt);
 		nonNullpropertyMapper.from(config::getAjaxRequestResolver).as(BeanUtils::instantiateClass)
 				.to(saml2Client::setAjaxRequestResolver);
-		customizers.orderedStream().forEach((customizer)->customizer.customize(saml2Client));
 
 		return saml2Client;
 	}

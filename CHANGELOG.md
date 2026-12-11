@@ -10,6 +10,16 @@
 - [sitemesh]( https://github.com/sitemesh/sitemesh2) 版本升级至 2.7.0-M1
 
 
+### ⭐ 新特性
+
+- pac4j client bean 新增 ObjectProvider<Consumer<? extends Client>> 方法
+
+
+### 🔔 变化
+
+- pac4j client bean 不在推荐 ObjectProvider<Customizer<StravaClient>> customizers 初始化
+
+
 ### 🐞 Bug 修复
 
 - 修复 redis 哨兵模式密码设置成了用户名的 BUG
