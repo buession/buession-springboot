@@ -55,6 +55,8 @@ import java.util.Map;
  */
 public class Saml extends BaseClientConfig {
 
+	public final static String PREFIX = PROPERTIES_PREFIX + ".saml";
+
 	private String providerName;
 
 	private Duration identityProviderMetadataConnectTimeout;

@@ -57,7 +57,7 @@ public class Pac4jSAMLConfiguration extends AbstractPac4jClientConfiguration<Sam
 
 	@Bean(name = "saml2Client")
 	@ConditionalOnMissingBean
-	@ConditionalOnBooleanProperty(prefix = Kerberos.PREFIX, name = "saml.enabled")
+	@ConditionalOnBooleanProperty(prefix = Saml.PREFIX, name = "enabled")
 	public SAML2Client saml2Client(ObjectProvider<Customizer<SAML2Client>> customizers) {
 		final SAML2Configuration saml2Configuration = new SAML2Configuration();
 

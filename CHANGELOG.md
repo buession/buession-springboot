@@ -13,6 +13,7 @@
 ### 🐞 Bug 修复
 
 - 修复 redis 哨兵模式密码设置成了用户名的 BUG
+- 修复 pac4j SAML 条件使用了 Kerberos 的 prefix 的 BUG
 
 
 ### ⏪ 优化
