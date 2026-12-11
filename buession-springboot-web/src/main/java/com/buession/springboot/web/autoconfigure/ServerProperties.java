@@ -26,6 +26,7 @@
  */
 package com.buession.springboot.web.autoconfigure;
 
+import com.buession.web.http.response.IServerInfoFilter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.util.LinkedHashMap;
@@ -49,7 +50,7 @@ public class ServerProperties {
 	/**
 	 * Server 信息响应头名称
 	 */
-	private String serverInfoName;
+	private String serverInfoName = IServerInfoFilter.SERVER_NAME_HEADER_NAME;
 
 	/**
 	 * Server 信息响应头前缀
@@ -76,7 +77,7 @@ public class ServerProperties {
 	 *
 	 * @return 自定义响应头
 	 */
-	public Map<String, String> getResponseHeaders(){
+	public Map<String, String> getResponseHeaders() {
 		return responseHeaders;
 	}
 
@@ -86,7 +87,7 @@ public class ServerProperties {
 	 * @param responseHeaders
 	 * 		自定义响应头
 	 */
-	public void setResponseHeaders(Map<String, String> responseHeaders){
+	public void setResponseHeaders(Map<String, String> responseHeaders) {
 		this.responseHeaders = responseHeaders;
 	}
 
@@ -95,7 +96,7 @@ public class ServerProperties {
 	 *
 	 * @return Server 信息响应头名称
 	 */
-	public String getServerInfoName(){
+	public String getServerInfoName() {
 		return serverInfoName;
 	}
 
@@ -105,7 +106,7 @@ public class ServerProperties {
 	 * @param serverInfoName
 	 * 		Server 信息响应头名称
 	 */
-	public void setServerInfoName(String serverInfoName){
+	public void setServerInfoName(String serverInfoName) {
 		this.serverInfoName = serverInfoName;
 	}
 
@@ -114,7 +115,7 @@ public class ServerProperties {
 	 *
 	 * @return Server 信息响应头前缀
 	 */
-	public String getServerInfoPrefix(){
+	public String getServerInfoPrefix() {
 		return serverInfoPrefix;
 	}
 
@@ -124,7 +125,7 @@ public class ServerProperties {
 	 * @param serverInfoPrefix
 	 * 		Server 信息响应头前缀
 	 */
-	public void setServerInfoPrefix(String serverInfoPrefix){
+	public void setServerInfoPrefix(String serverInfoPrefix) {
 		this.serverInfoPrefix = serverInfoPrefix;
 	}
 
@@ -133,7 +134,7 @@ public class ServerProperties {
 	 *
 	 * @return Server 信息响应头后缀
 	 */
-	public String getServerInfoSuffix(){
+	public String getServerInfoSuffix() {
 		return serverInfoSuffix;
 	}
 
@@ -143,7 +144,7 @@ public class ServerProperties {
 	 * @param serverInfoSuffix
 	 * 		Server 信息响应头后缀
 	 */
-	public void setServerInfoSuffix(String serverInfoSuffix){
+	public void setServerInfoSuffix(String serverInfoSuffix) {
 		this.serverInfoSuffix = serverInfoSuffix;
 	}
 
@@ -152,7 +153,7 @@ public class ServerProperties {
 	 *
 	 * @return 删除 Server 信息响应头前缀
 	 */
-	public String getStripServerInfoPrefix(){
+	public String getStripServerInfoPrefix() {
 		return stripServerInfoPrefix;
 	}
 
@@ -162,7 +163,7 @@ public class ServerProperties {
 	 * @param stripServerInfoPrefix
 	 * 		删除 Server 信息响应头前缀
 	 */
-	public void setStripServerInfoPrefix(String stripServerInfoPrefix){
+	public void setStripServerInfoPrefix(String stripServerInfoPrefix) {
 		this.stripServerInfoPrefix = stripServerInfoPrefix;
 	}
 
@@ -171,7 +172,7 @@ public class ServerProperties {
 	 *
 	 * @return 删除 Server 信息响应头后缀
 	 */
-	public String getStripServerInfoSuffix(){
+	public String getStripServerInfoSuffix() {
 		return stripServerInfoSuffix;
 	}
 
@@ -181,7 +182,7 @@ public class ServerProperties {
 	 * @param stripServerInfoSuffix
 	 * 		删除 Server 信息响应头后缀
 	 */
-	public void setStripServerInfoSuffix(String stripServerInfoSuffix){
+	public void setStripServerInfoSuffix(String stripServerInfoSuffix) {
 		this.stripServerInfoSuffix = stripServerInfoSuffix;
 	}
 

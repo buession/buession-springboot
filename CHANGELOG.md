@@ -9,6 +9,11 @@
 - [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.2)
 
 
+### 🐞 Bug 修复
+
+- 修复 redis 哨兵模式密码设置成了用户名的 BUG
+
+
 ### ⏪ 优化
 
 - 其它优化
