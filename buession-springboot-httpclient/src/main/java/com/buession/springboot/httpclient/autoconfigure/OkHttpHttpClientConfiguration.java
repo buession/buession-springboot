@@ -86,7 +86,7 @@ public class OkHttpHttpClientConfiguration extends AbstractHttpClientConfigurati
 	@AutoConfiguration
 	@EnableConfigurationProperties(HttpClientProperties.class)
 	@ConditionalOnClass(okhttp3.OkHttpClient.class)
-	@ConditionalOnMissingBean(name = HTTP_CLIENT_BEAN_NAME, value = com.buession.httpclient.HttpAsyncClient.class)
+	@ConditionalOnMissingBean(name = ASYNC_HTTP_CLIENT_BEAN_NAME, value = com.buession.httpclient.HttpAsyncClient.class)
 	@ConditionalOnBooleanProperty(prefix = HttpClientProperties.PREFIX, name = "okhttp.async.enabled", matchIfMissing = true)
 	static class AsyncHttpClient extends OkHttpHttpClientConfiguration {
 

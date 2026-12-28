@@ -44,6 +44,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 import java.time.Duration;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -64,7 +65,7 @@ public class Pac4jOidcConfiguration extends AbstractPac4jClientConfiguration<Oid
 	@Bean(name = "appleOidcClient")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "apple.enabled")
-	public AppleClient appleOidcClient(ObjectProvider<Customizer<AppleClient>> customizers) {
+	public AppleClient appleOidcClient(ObjectProvider<Consumer<AppleClient>> consumers) {
 		final Oidc.Apple apple = config.getApple();
 		final AppleOidcConfiguration appleOidcConfiguration = new AppleOidcConfiguration();
 
@@ -77,13 +78,32 @@ public class Pac4jOidcConfiguration extends AbstractPac4jClientConfiguration<Oid
 
 		final AppleClient appleClient = new AppleClient(appleOidcConfiguration);
 
-		return indirectClientInitialized(appleClient, config, apple, customizers);
+		return indirectClientInitialized(appleClient, config, apple, consumers);
+	}
+
+	@Bean(name = "appleOidcClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "apple.enabled")
+	public AppleClient appleOidcClientOld(ObjectProvider<Customizer<AppleClient>> customizers) {
+		final Oidc.Apple apple = config.getApple();
+		final AppleOidcConfiguration appleOidcConfiguration = new AppleOidcConfiguration();
+
+		applyCommonConfiguration(apple, appleOidcConfiguration);
+		nonNullpropertyMapper.from(apple::getDiscoveryURI).to(appleOidcConfiguration::setDiscoveryURI);
+		nonNullpropertyMapper.from(apple::getPrivateKeyID).to(appleOidcConfiguration::setPrivateKeyID);
+		nonNullpropertyMapper.from(apple::getTeamId).to(appleOidcConfiguration::setTeamID);
+		nonNullpropertyMapper.from(apple::getStore).to(appleOidcConfiguration::setStore);
+		nonNullpropertyMapper.from(apple::getTimeout).to(appleOidcConfiguration::setTimeout);
+
+		final AppleClient appleClient = new AppleClient(appleOidcConfiguration);
+
+		return indirectClientInitializedOld(appleClient, config, apple, customizers);
 	}
 
 	@Bean(name = "azureAd2OidcClient")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "azuread2.enabled")
-	public AzureAd2Client azureAd2OidcClient(ObjectProvider<Customizer<AzureAd2Client>> customizers) {
+	public AzureAd2Client azureAd2OidcClient(ObjectProvider<Consumer<AzureAd2Client>> consumers) {
 		final Oidc.AzureAd2 keycloak = config.getAzureAd2();
 		final AzureAd2OidcConfiguration azureAd2OidcConfiguration = new AzureAd2OidcConfiguration();
 
@@ -92,13 +112,29 @@ public class Pac4jOidcConfiguration extends AbstractPac4jClientConfiguration<Oid
 
 		final AzureAd2Client azureAd2Client = new AzureAd2Client(azureAd2OidcConfiguration);
 
-		return indirectClientInitialized(azureAd2Client, config, keycloak, customizers);
+		return indirectClientInitialized(azureAd2Client, config, keycloak, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "azureAd2OidcClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "azuread2.enabled")
+	public AzureAd2Client azureAd2OidcClientOld(ObjectProvider<Customizer<AzureAd2Client>> customizers) {
+		final Oidc.AzureAd2 keycloak = config.getAzureAd2();
+		final AzureAd2OidcConfiguration azureAd2OidcConfiguration = new AzureAd2OidcConfiguration();
+
+		applyCommonConfiguration(keycloak, azureAd2OidcConfiguration);
+		nonNullpropertyMapper.from(keycloak::getTenant).to(azureAd2OidcConfiguration::setTenant);
+
+		final AzureAd2Client azureAd2Client = new AzureAd2Client(azureAd2OidcConfiguration);
+
+		return indirectClientInitializedOld(azureAd2Client, config, keycloak, customizers);
 	}
 
 	@Bean(name = "googleOidcClient")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "google.enabled")
-	public GoogleOidcClient googleOidcClient(ObjectProvider<Customizer<GoogleOidcClient>> customizers) {
+	public GoogleOidcClient googleOidcClient(ObjectProvider<Consumer<GoogleOidcClient>> consumers) {
 		final Oidc.Google google = config.getGoogle();
 		final OidcConfiguration oidcConfiguration = new OidcConfiguration();
 
@@ -106,13 +142,28 @@ public class Pac4jOidcConfiguration extends AbstractPac4jClientConfiguration<Oid
 
 		final GoogleOidcClient googleOidcClient = new GoogleOidcClient(oidcConfiguration);
 
-		return indirectClientInitialized(googleOidcClient, config, google, customizers);
+		return indirectClientInitialized(googleOidcClient, config, google, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "googleOidcClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "google.enabled")
+	public GoogleOidcClient googleOidcClientOld(ObjectProvider<Customizer<GoogleOidcClient>> customizers) {
+		final Oidc.Google google = config.getGoogle();
+		final OidcConfiguration oidcConfiguration = new OidcConfiguration();
+
+		applyCommonConfiguration(google, oidcConfiguration);
+
+		final GoogleOidcClient googleOidcClient = new GoogleOidcClient(oidcConfiguration);
+
+		return indirectClientInitializedOld(googleOidcClient, config, google, customizers);
 	}
 
 	@Bean(name = "keycloakOidcClient")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "keycloak.enabled")
-	public KeycloakOidcClient keycloakOidcClient(ObjectProvider<Customizer<KeycloakOidcClient>> customizers) {
+	public KeycloakOidcClient keycloakOidcClient(ObjectProvider<Consumer<KeycloakOidcClient>> consumers) {
 		final Oidc.Keycloak keycloak = config.getKeycloak();
 		final KeycloakOidcConfiguration keycloakOidcConfiguration = new KeycloakOidcConfiguration();
 
@@ -122,11 +173,28 @@ public class Pac4jOidcConfiguration extends AbstractPac4jClientConfiguration<Oid
 
 		final KeycloakOidcClient keycloakOidcClient = new KeycloakOidcClient(keycloakOidcConfiguration);
 
-		return indirectClientInitialized(keycloakOidcClient, config, keycloak, customizers);
+		return indirectClientInitialized(keycloakOidcClient, config, keycloak, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "keycloakOidcClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Oidc.PREFIX, name = "keycloak.enabled")
+	public KeycloakOidcClient keycloakOidcClientOld(ObjectProvider<Customizer<KeycloakOidcClient>> customizers) {
+		final Oidc.Keycloak keycloak = config.getKeycloak();
+		final KeycloakOidcConfiguration keycloakOidcConfiguration = new KeycloakOidcConfiguration();
+
+		applyCommonConfiguration(keycloak, keycloakOidcConfiguration);
+		nonNullpropertyMapper.from(keycloak::getRealm).to(keycloakOidcConfiguration::setRealm);
+		nonNullpropertyMapper.from(keycloak::getBaseUri).to(keycloakOidcConfiguration::setBaseUri);
+
+		final KeycloakOidcClient keycloakOidcClient = new KeycloakOidcClient(keycloakOidcConfiguration);
+
+		return indirectClientInitializedOld(keycloakOidcClient, config, keycloak, customizers);
 	}
 
 	private void applyCommonConfiguration(final Oidc.BaseOidcClientConfig config,
-	                                      final OidcConfiguration oidcConfiguration) {
+										  final OidcConfiguration oidcConfiguration) {
 		nonNullpropertyMapper.from(config::getFederation).to(oidcConfiguration::setFederation);
 		nonNullpropertyMapper.from(config::getRpJwks).to(oidcConfiguration::setRpJwks);
 		nonNullpropertyMapper.from(config::getSecret).to(oidcConfiguration::setSecret);

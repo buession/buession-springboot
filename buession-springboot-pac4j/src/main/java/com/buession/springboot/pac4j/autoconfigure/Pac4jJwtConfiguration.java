@@ -46,6 +46,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProp
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
+import java.util.function.Consumer;
+
 /**
  * Pac4j JWT 自动配置类
  *
@@ -84,7 +86,7 @@ public class Pac4jJwtConfiguration extends AbstractPac4jClientConfiguration<Jwt>
 	@Bean
 	@ConditionalOnMissingBean(name = "jwtAuthenticator")
 	public JwtAuthenticator jwtAuthenticator(SecretSignatureConfiguration signatureConfiguration,
-	                                         SecretEncryptionConfiguration secretEncryptionConfiguration) {
+											 SecretEncryptionConfiguration secretEncryptionConfiguration) {
 		JwtAuthenticator jwtAuthenticator = new JwtAuthenticator(signatureConfiguration, secretEncryptionConfiguration);
 
 		nonNullpropertyMapper.from(config::getIdentifierGenerator).as(BeanUtils::instantiateClass)
@@ -97,18 +99,48 @@ public class Pac4jJwtConfiguration extends AbstractPac4jClientConfiguration<Jwt>
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Jwt.PREFIX, name = "header.enabled")
 	public HeaderClient jwtHeaderClient(@Qualifier("jwtAuthenticator") ObjectProvider<Authenticator> authenticator,
-	                                    ObjectProvider<Customizer<HeaderClient>> customizers) {
+										ObjectProvider<Consumer<HeaderClient>> consumers) {
 		final Jwt.Header header = config.getHeader();
 		final HeaderClient headerClient = new HeaderClient(header.getHeaderName(),
 				header.getPrefixHeader(), authenticator.getIfAvailable());
 
-		return directClientInitialized(headerClient, config, header, customizers);
+		return directClientInitialized(headerClient, config, header, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "jwtHeaderClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Jwt.PREFIX, name = "header.enabled")
+	public HeaderClient jwtHeaderClientOld(@Qualifier("jwtAuthenticator") ObjectProvider<Authenticator> authenticator,
+										   ObjectProvider<Customizer<HeaderClient>> customizers) {
+		final Jwt.Header header = config.getHeader();
+		final HeaderClient headerClient = new HeaderClient(header.getHeaderName(),
+				header.getPrefixHeader(), authenticator.getIfAvailable());
+
+		return directClientInitializedOld(headerClient, config, header, customizers);
 	}
 
 	@Bean(name = "jwtParameterClient")
 	@ConditionalOnMissingBean
 	@ConditionalOnBooleanProperty(prefix = Jwt.PREFIX, name = "parameter.enabled")
 	public ParameterClient jwtParameterClient(
+			@Qualifier("jwtAuthenticator") ObjectProvider<Authenticator> authenticator,
+			ObjectProvider<Consumer<ParameterClient>> consumers) {
+		final Jwt.Parameter parameter = config.getParameter();
+
+		final ParameterClient parameterClient = new ParameterClient(parameter.getParameterName(),
+				authenticator.getIfAvailable());
+
+		hasTextpropertyMapper.from(parameter::getSupportGetRequest).to(parameterClient::setSupportGetRequest);
+		hasTextpropertyMapper.from(parameter::getSupportPostRequest).to(parameterClient::setSupportPostRequest);
+		return directClientInitialized(parameterClient, config, parameter, consumers);
+	}
+
+	@Deprecated
+	@Bean(name = "jwtParameterClient")
+	@ConditionalOnMissingBean
+	@ConditionalOnBooleanProperty(prefix = Jwt.PREFIX, name = "parameter.enabled")
+	public ParameterClient jwtParameterClientOld(
 			@Qualifier("jwtAuthenticator") ObjectProvider<Authenticator> authenticator,
 			ObjectProvider<Customizer<ParameterClient>> customizers) {
 		final Jwt.Parameter parameter = config.getParameter();
@@ -118,7 +150,7 @@ public class Pac4jJwtConfiguration extends AbstractPac4jClientConfiguration<Jwt>
 
 		hasTextpropertyMapper.from(parameter::getSupportGetRequest).to(parameterClient::setSupportGetRequest);
 		hasTextpropertyMapper.from(parameter::getSupportPostRequest).to(parameterClient::setSupportPostRequest);
-		return directClientInitialized(parameterClient, config, parameter, customizers);
+		return directClientInitializedOld(parameterClient, config, parameter, customizers);
 	}
 
 }
