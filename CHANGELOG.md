@@ -2,6 +2,42 @@
 ===========================
 
 
+## [5.0.2](https://github.com/buession/buessionframework/releases/tag/v5.0.2) (2026-12-29)
+
+### 🔨依赖升级
+
+- [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.2)
+- [sitemesh]( https://github.com/sitemesh/sitemesh2) 版本升级至 2.7.0-M1
+
+
+### ⭐ 新特性
+
+- pac4j client bean 新增 ObjectProvider<Consumer<? extends Client>> 方法
+
+
+### 🔔 变化
+
+- pac4j client bean 不在推荐 ObjectProvider<Customizer<StravaClient>> customizers 初始化
+
+
+### 🐞 Bug 修复
+
+- 修复 redis 哨兵模式密码设置成了用户名的 BUG
+- 修复 pac4j SAML 条件使用了 Kerberos 的 prefix 的 BUG
+- 修复 HTTP 客户端异步配置的条件判断用错 Bean 名
+- 修复 Druid 连接池监控指标 getMax() 取值错误
+
+
+### ⏪ 优化
+
+- DataSourceType.DHCP2 to DataSourceType.DBCP2
+- CaptchaProperties 相应供应商配置初始化
+- 其它优化
+
+
+---
+
+
 ## [5.0.1](https://github.com/buession/buessionframework/releases/tag/v5.0.1) (2026-11-30)
 
 ### 🔨依赖升级

@@ -101,7 +101,7 @@ public abstract class AbstractDataSourceConfiguration {
 	protected abstract ClusterDataSource createClusterDataSource();
 
 	protected StandaloneDataSource applyStandaloneDataSource(final StandaloneDataSource dataSource,
-	                                                         final PropertyMapper propertyMapper) {
+															 final PropertyMapper propertyMapper) {
 		dataSource.setHost(properties.getHost());
 		dataSource.setPort(properties.getPort());
 		dataSource.setUsername(properties.getUsername());
@@ -112,7 +112,7 @@ public abstract class AbstractDataSourceConfiguration {
 	}
 
 	protected SentinelDataSource applySentinelDataSource(final SentinelDataSource dataSource,
-	                                                     final PropertyMapper propertyMapper) {
+														 final PropertyMapper propertyMapper) {
 		RedisProperties.Sentinel sentinel = properties.getSentinel();
 
 		Set<RedisSentinelNode> sentinelNodes = new HashSet<>(sentinel.getNodes().size());
@@ -129,7 +129,7 @@ public abstract class AbstractDataSourceConfiguration {
 		dataSource.setMasterName(sentinel.getMasterName());
 
 		propertyMapper.from(properties.getUsername()).to(dataSource::setUsername);
-		propertyMapper.from(properties.getUsername()).to(dataSource::setPassword);
+		propertyMapper.from(properties.getPassword()).to(dataSource::setPassword);
 
 		/*
 		  哨兵配置开始
@@ -149,7 +149,7 @@ public abstract class AbstractDataSourceConfiguration {
 	}
 
 	protected ClusterDataSource applyClusterDataSource(final ClusterDataSource dataSource,
-	                                                   final PropertyMapper propertyMapper) {
+													   final PropertyMapper propertyMapper) {
 		RedisProperties.Cluster cluster = properties.getCluster();
 
 		Set<RedisNode> nodes;

@@ -35,6 +35,8 @@ import org.pac4j.core.client.IndirectClient;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.ObjectProvider;
 
+import java.util.function.Consumer;
+
 /**
  * @author Yong.Teng
  * @since 2.0.0
@@ -68,7 +70,8 @@ public abstract class AbstractPac4jClientConfiguration<C extends BaseClientConfi
 		nonNullpropertyMapper.from(config::getCustomProperties).to(client::setCustomProperties);
 	}
 
-	protected <CF extends BaseClientConfig, ICF extends IndirectClientConfig, CLIENT extends IndirectClient> CLIENT indirectClientInitialized(
+	@Deprecated
+	protected <CF extends BaseClientConfig, ICF extends IndirectClientConfig, CLIENT extends IndirectClient> CLIENT indirectClientInitializedOld(
 			final CLIENT client, final CF config, final ICF clientConfig,
 			final ObjectProvider<Customizer<CLIENT>> customizers) {
 		initialized(client, config, clientConfig);
@@ -82,11 +85,35 @@ public abstract class AbstractPac4jClientConfiguration<C extends BaseClientConfi
 		return client;
 	}
 
-	protected <CF extends BaseClientConfig, DCF extends DirectClientConfig, CLIENT extends DirectClient> CLIENT directClientInitialized(
+	@Deprecated
+	protected <CF extends BaseClientConfig, DCF extends DirectClientConfig, CLIENT extends DirectClient> CLIENT directClientInitializedOld(
 			final CLIENT client, final CF config, final DCF clientConfig,
 			final ObjectProvider<Customizer<CLIENT>> customizers) {
 		initialized(client, config, clientConfig);
 		customizers.orderedStream().forEach((customizer)->customizer.customize(client));
+
+		return client;
+	}
+
+	protected <CF extends BaseClientConfig, ICF extends IndirectClientConfig, CLIENT extends IndirectClient> CLIENT indirectClientInitialized(
+			final CLIENT client, final CF config, final ICF clientConfig,
+			final ObjectProvider<Consumer<CLIENT>> consumer) {
+		initialized(client, config, clientConfig);
+		hasTextpropertyMapper.from(clientConfig::getCallbackUrl).to(client::setCallbackUrl);
+		nonNullpropertyMapper.from(clientConfig::getCheckAuthenticationAttempt)
+				.to(client::setCheckAuthenticationAttempt);
+		nonNullpropertyMapper.from(clientConfig::getAjaxRequestResolver).as(BeanUtils::instantiateClass)
+				.to(client::setAjaxRequestResolver);
+		consumer.orderedStream().forEach((customizer)->customizer.accept(client));
+
+		return client;
+	}
+
+	protected <CF extends BaseClientConfig, DCF extends DirectClientConfig, CLIENT extends DirectClient> CLIENT directClientInitialized(
+			final CLIENT client, final CF config, final DCF clientConfig,
+			final ObjectProvider<Consumer<CLIENT>> consumer) {
+		initialized(client, config, clientConfig);
+		consumer.orderedStream().forEach((customizer)->customizer.accept(client));
 
 		return client;
 	}

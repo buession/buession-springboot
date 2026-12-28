@@ -7,7 +7,7 @@
 		<groupId>com.buession.springboot</groupId>
 		<artifactId>buession-springboot-parent</artifactId>
 		<relativePath>../buession-springboot-parent</relativePath>
-		<version>5.0.1</version>
+		<version>5.0.2</version>
 	</parent>
 	<artifactId>buession-springboot-captcha</artifactId>
 	<url>https://springboot.buession.com/</url>
@@ -61,14 +61,12 @@
 			<groupId>com.buession.springboot</groupId>
 			<artifactId>buession-springboot-httpclient</artifactId>
 			<version>${project.version}</version>
-			<scope>compile</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>com.buession.security</groupId>
 			<artifactId>buession-security-captcha</artifactId>
 			<version>${buession.security.version}</version>
-			<scope>compile</scope>
 		</dependency>
 
 		<dependency>
@@ -87,6 +85,13 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<archive>
+						<manifestEntries>
+							<Automatic-Module-Name>com.buession.springboot.captcha</Automatic-Module-Name>
+						</manifestEntries>
+					</archive>
+				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
